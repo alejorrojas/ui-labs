@@ -24,9 +24,9 @@ This is a demo project made for trying UI Labs. The project API key is public on
 
 | | Value |
 | --- | --- |
-| Project API key (the store sends events with it) | `phc_uaDFSNxiW6tT7DPyZQV6DsTZD6wR3bmvCHrYfF2JUSkC` |
+| Project API key (the store sends events with it) | `phc_oMJ8QHAm75HsBtW2mEsjQfuqtzrExS2VaXSzSdj6BiKH` |
 | Personal API key (UI Labs reads events with it) | Shared privately with evaluators (PostHog revokes personal keys published on GitHub) |
-| Project ID | `814686` |
+| Project ID | `814213` |
 | App host | `https://us.posthog.com` |
 | Capture host | `https://us.i.posthog.com` |
 
