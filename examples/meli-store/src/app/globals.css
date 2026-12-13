@@ -1,0 +1,365 @@
+/* MELI base styles are served from /public/meli (linked in the root layout). */
+
+a {
+  text-decoration: none;
+}
+
+.home-price {
+  display: inline-flex;
+  align-items: flex-start;
+  color: rgba(0, 0, 0, 0.9);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.home-price .andes-money-amount__currency-symbol {
+  margin-right: 0.15em;
+}
+
+.home-price__cents {
+  font-size: 0.5em;
+  margin-top: 0.1em;
+  margin-left: 1px;
+}
+
+.home-price--previous {
+  color: rgba(0, 0, 0, 0.55);
+  text-decoration: line-through;
+}
+
+.home-discount {
+  color: #00a650;
+  font-size: 14px;
+  font-weight: 400;
+  margin-left: 8px;
+  align-self: center;
+}
+
+.home-free-shipping {
+  color: #00a650;
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin-top: 6px;
+}
+
+/* "Porque te interesa" product card inside the dynamic access row */
+.home-da-product {
+  box-sizing: border-box;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.home-da-product .dynamic-access-card-ecosistemic__title {
+  margin-bottom: 12px;
+}
+
+.home-da-product__image {
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.home-da-product__image img {
+  max-height: 100px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.home-da-product__title {
+  font-size: 14px;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.home-da-product__price-row {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.home-da-product__price-row .home-discount {
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+/* Product carousels (Ofertas / Más vendidos) */
+.home-products {
+  margin: 40px 0 0;
+}
+
+.home-products .container {
+  margin: 0 auto;
+  max-width: 1184px;
+}
+
+.home-products__box {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  padding: 24px 24px 20px;
+  width: 100%;
+}
+
+.home-products__header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.home-products__header h2 {
+  color: rgba(0, 0, 0, 0.9);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.home-products__header a {
+  color: #3483fa;
+  font-size: 16px;
+}
+
+.home-products .andes-carousel-snapped__control {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.home-product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  color: rgba(0, 0, 0, 0.9);
+  background: #fff;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.home-product-card:hover {
+  box-shadow: 0 7px 16px 0 rgba(0, 0, 0, 0.2);
+}
+
+.home-product-card__image {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #ededed;
+  padding: 8px;
+}
+
+.home-product-card__image img {
+  max-width: 100%;
+  max-height: 164px;
+  object-fit: contain;
+}
+
+.home-product-card__content {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px 16px;
+}
+
+.home-product-card__title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  min-height: 36px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.home-product-card__price-row {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.home-product-card__installments {
+  color: #00a650;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Mercado Play mid banner (replaces MELI's <video-simple-banner> web component) */
+.ad_adn_video_banner {
+  margin: 40px auto 0;
+  max-width: 1184px;
+}
+
+.home-mplay {
+  display: flex;
+  height: 356px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.home-mplay__info {
+  width: 50%;
+  box-sizing: border-box;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(90deg, #000 0%, #141414 60%, #262626 100%);
+}
+
+.home-mplay__logo {
+  display: flex;
+  margin-bottom: 40px;
+}
+
+.home-mplay__logo img {
+  height: 46px;
+}
+
+.home-mplay__title {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.home-mplay__badge {
+  align-self: flex-start;
+  background: #00a650;
+  color: #fff;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 6px;
+  text-transform: uppercase;
+  margin-bottom: 52px;
+}
+
+.home-mplay__cta {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 8px 10px;
+}
+
+.home-mplay__media {
+  flex: 1;
+  margin: 16px 16px 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 72% 28%, rgba(255, 230, 0, 0.45), transparent 42%),
+    radial-gradient(circle at 22% 78%, rgba(52, 131, 250, 0.55), transparent 48%),
+    linear-gradient(120deg, #101a3d 0%, #2a1458 55%, #0b0b0b 100%);
+}
+
+.home-mplay__play {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  box-sizing: border-box;
+}
+
+/* Double brand banner (replaces <horizontal-medium-banner-double>) */
+.AD_ADN_area {
+  margin: 40px auto 0;
+  max-width: 1184px;
+}
+
+.home-double-banner {
+  display: flex;
+  gap: 16px;
+}
+
+.home-double-banner__item {
+  flex: 1;
+  display: flex;
+  flex-direction: row-reverse;
+  height: 246px;
+  border-radius: 6px;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.home-double-banner__info {
+  width: 57%;
+  box-sizing: border-box;
+  padding: 26px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-double-banner__logo {
+  width: 92px;
+  height: 72px;
+  border-radius: 4px;
+  object-fit: contain;
+  margin-bottom: 20px;
+  background: #fff;
+}
+
+.home-double-banner__volanta {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.home-double-banner__title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.home-double-banner__legal {
+  font-size: 11px;
+  margin-top: 12px;
+  line-height: 1.3;
+}
+
+.home-double-banner__cta {
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+.home-double-banner__cta::after {
+  content: "\203A";
+  font-size: 18px;
+  margin-left: 10px;
+}
+
+.home-double-banner__picture {
+  width: 43%;
+}
+
+.home-double-banner__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
