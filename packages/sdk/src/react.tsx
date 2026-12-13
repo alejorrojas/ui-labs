@@ -36,23 +36,31 @@ export interface MorphZoneProps {
    * Only active together with `preview`. Outlines the hovered `morphNode` and blocks clicks in the zone.
    */
   inspect?: boolean;
-  /** The original UI. Shown for the default variant and on any error. */
+  /** The original UI: `fallback={<HeroCarousel />}`. Shown for the default variant and on any error. */
+  fallback?: ReactNode;
+  /** Same as `fallback`, as children. Ignored when `fallback` is set. */
   children?: ReactNode;
 }
 
 /**
  * A polymorphic area of the page. Morph decides what it shows per user:
- * the original UI (children) or an AI-generated variant made only of `components`.
+ * the original UI (`fallback`) or an AI-generated variant made only of `components`.
  *
  * ```tsx
- * <MorphZone id="home-hero" morph={morph} userId={uid} preview={sp.morph_preview} components={{ PromoBanner }}>
- *   <HeroCarousel />
- * </MorphZone>
+ * <MorphZone
+ *   id="home-hero"
+ *   morph={morph}
+ *   userId={uid}
+ *   preview={sp.morph_preview}
+ *   fallback={<HeroCarousel />}
+ *   components={{ PromoBanner, ProductStrip }}
+ * />
  * ```
  *
- * Async server component. It never breaks the page: any error renders the children.
+ * Async server component. It never breaks the page: any error renders the fallback.
  */
-export async function MorphZone({ id, morph, userId, segment, preview, inspect, components, layout: Layout, children }: MorphZoneProps) {
+export async function MorphZone({ id, morph, userId, segment, preview, inspect, components, layout: Layout, fallback, children }: MorphZoneProps) {
+  const original = fallback ?? children;
   const previewId = Array.isArray(preview) ? preview[0] : preview;
   // Previews (dashboard iframes) report the zone's real box, so the crop fits the variant.
   const inspector = previewId ? (
@@ -99,7 +107,7 @@ export async function MorphZone({ id, morph, userId, segment, preview, inspect, 
     // Default variant, unknown variant, preview of "original", or a spec with no known components.
     return (
       <div {...attrs} data-morph-variant={previewId || spec ? "original" : variant}>
-        {children}
+        {original}
         {inspector}
       </div>
     );

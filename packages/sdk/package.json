@@ -1,6 +1,6 @@
 {
   "name": "@alejorrojas/morph",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "UI Labs SDK and CLI: one server-side call picks the UI variant each user sees, measured against a control group.",
   "license": "MIT",
   "author": "alejorrojas",

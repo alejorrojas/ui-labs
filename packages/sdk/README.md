@@ -28,7 +28,7 @@ npx morph scan --app http://localhost:3000 --service http://localhost:4000
 
 Or add `"morph": "morph scan"` to your application's scripts and run
 `npm run morph`. With no local install, use
-`npx --package=@alejorrojas/morph@0.1.7 morph scan`.
+`npx --package=@alejorrojas/morph@0.1.8 morph scan`.
 
 The scan needs your Morph key (`mk_…`, dashboard → Conectar): it links the
 zone to your account, and Morph rejects scans without it. Put it in
@@ -153,10 +153,9 @@ export async function Home({ userId }: { userId: string }) {
       id="home"
       morph={morph}
       userId={userId}
+      fallback={<OriginalHome />}
       components={{ CategoryShortcuts, ProductRail }}
-    >
-      <OriginalHome />
-    </MorphZone>
+    />
   );
 }
 ```

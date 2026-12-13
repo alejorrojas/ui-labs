@@ -56,8 +56,11 @@ export interface Decision {
   variant: VariantId;
   arm: Arm;
   experimentId: string | null;
-  /** model = Jev decided now, cache = reused this user's earlier Jev decision, default = default variant (control, no Jev, or fallback). */
-  source: "model" | "cache" | "default";
+  /**
+   * model = Jev decided now, cache = reused this user's earlier Jev decision, default = default variant (control, no Jev, or fallback),
+   * segment = the user's segment has a promoted variant on this slot (arm is then 'promoted').
+   */
+  source: "model" | "cache" | "default" | "segment";
   /** Server-side decision latency in ms (total: includes reading the user's metrics from PostHog). */
   ms: number;
   /** Time spent in the model call alone (Jev or the Morph model), in ms. Set when source is 'model'. */
@@ -75,6 +78,8 @@ export interface Decision {
   metricsSource?: "request" | "posthog";
   /** Set when the variant is an AI-generated one: the zone renders this instead of its children. */
   spec?: VariantSpec;
+  /** The user's segment (UserSegment.id) when known: stored membership from the analysis, or computed from PostHog person properties. */
+  segmentId?: string;
 }
 
 export interface TrackRequest {
@@ -157,6 +162,33 @@ export interface SegmentInsight {
   verdict: Verdict;
   minUsersPerArm: number;
   minVariantUsers: number;
+  /** Users of this segment served by a segment promotion. They are excluded from the arms above so the stats stay honest. */
+  promotedUsers?: number;
+}
+
+// ---------------------------------------------------------------------------
+// Promote per segment: a slot serves one approved variant to every user of a segment.
+// The experiment keeps running for everyone else.
+// ---------------------------------------------------------------------------
+
+export interface SegmentPromotion {
+  slot: SlotId;
+  segmentId: string;
+  variantId: VariantId;
+  /** Experiment it was promoted from (null if it was stopped/removed since). */
+  experimentId: string | null;
+  createdAt: string;
+}
+
+/** POST /api/experiments/:id/promote with a segment: promotes `variantId` (an approved variant of the slot) for `segmentId`. */
+export interface SegmentPromoteRequest {
+  segmentId: string;
+  variantId: VariantId;
+}
+
+/** GET /api/experiments/:id/promotions, and the response of segment promote / DELETE ?segmentId=. */
+export interface SegmentPromotionsResponse {
+  promotions: SegmentPromotion[];
 }
 
 // ---------------------------------------------------------------------------
@@ -306,7 +338,45 @@ export interface UserSegment {
   users: number;
   traits: string[];
   topCategories: string[];
+  /** Set when the segments are demographic (PostHog person properties `age`, `gender`, `kids`, `online_experience`). */
+  demographics?: SegmentDemographics;
+  /** Behaviour counted from the data (last 30 days). Optional: older analyses don't have it. */
+  behavior?: SegmentBehavior;
 }
+
+export interface SegmentBehavior {
+  /** Share of users who bought (0-1). */
+  buyerRate: number;
+  /** Median order value of buyers (ARS), or null. */
+  avgTicket: number | null;
+  /** e.g. "evening (19–24h)". */
+  peakTime: string;
+  /** Share of activity on mobile (0-1). */
+  mobileShare: number;
+  avgActiveDays: number;
+}
+
+/**
+ * Demographic ids are deterministic, rules in order: seg-mayores (65+), seg-jovenes (18–29),
+ * seg-nuevos-online (30–64, online_experience "nuevo"), seg-familias (30–64, kids ≥ 1), seg-profesionales (30–64, rest).
+ */
+export interface SegmentDemographics {
+  /** e.g. "65+", "18–29", "30–64". */
+  ageRange: string;
+  avgAge: number | null;
+  /** Most common `gender` and its share (0-1). Descriptive only: never a segment rule. */
+  dominantGender: string | null;
+  genderShare: number | null;
+  /** Average `kids` at home (missing counts as 0), one decimal. */
+  avgKids: number | null;
+  /** Share of users with kids ≥ 1 (0-1). */
+  withKidsShare: number | null;
+  /** Mix of `online_experience` among users that have it (shares 0-1), or null when nobody has it. */
+  onlineExperience: { nuevo: number; ocasional: number; frecuente: number } | null;
+}
+
+/** "demographic" when at least 60% of analysed users have `age`; else "behavior". */
+export type SegmentBasis = "demographic" | "behavior";
 
 /** POST /api/segments/analyze response. */
 export interface AnalyzeSegmentsResponse {
@@ -318,6 +388,7 @@ export interface AnalyzeSegmentsResponse {
   model?: string;
   fallbackReason?: string;
   analyzedAt: string;
+  basis?: SegmentBasis;
 }
 
 /** GET /api/segments response. */
@@ -326,4 +397,5 @@ export interface SegmentsResponse {
   analyzedAt: string;
   usersAnalyzed?: number;
   mode?: "ai" | "rules";
+  basis?: SegmentBasis;
 }
