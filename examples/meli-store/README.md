@@ -32,7 +32,7 @@ This is a demo project made for trying UI Labs. The project API key is public on
 
 ### 3. Onboard the store to UI Labs
 
-1. Sign up at [https://morph-service-production.up.railway.app](https://morph-service-production.up.railway.app/login) and open **Connect**.
+1. Sign up at [https://ui-labs.app](https://ui-labs.app/login) and open **Connect**.
 2. Copy the prompt from step 1 (it includes your `mk_…` key) and paste it into your coding agent (Claude Code, Cursor, Codex…) opened in `examples/meli-store`. The agent installs `@alejorrojas/morph`, wraps the home hero in a `<MorphZone>`, adds `morph.config.json` and runs `npm run morph` to register the zone. The store keeps its visitor id in the `meli_uid` cookie, which is also the PostHog distinct id, so the agent should reuse it.
 3. Back in **Connect**, the zone appears once the scan reaches UI Labs. Connect PostHog with the app host and project ID from the table above, plus the personal API key you were given (or your own PostHog project's).
 4. Click **Analyze users** to group the store's real visitors into segments.
