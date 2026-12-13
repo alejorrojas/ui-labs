@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "rootDir": "../cli/src",
+    "outDir": "dist/cli",
+    "types": ["node"]
+  },
+  "include": ["../cli/src"]
+}

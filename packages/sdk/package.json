@@ -1,0 +1,76 @@
+{
+  "name": "@alejorrojas/morph",
+  "version": "0.1.7",
+  "description": "UI Labs SDK and CLI: one server-side call picks the UI variant each user sees, measured against a control group.",
+  "license": "MIT",
+  "author": "alejorrojas",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "default": "./dist/react.js"
+    }
+  },
+  "bin": {
+    "morph": "bin/morph.mjs"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alejorrojas/ui-labs.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/alejorrojas/ui-labs/tree/main/packages/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/alejorrojas/ui-labs/issues"
+  },
+  "keywords": [
+    "ui-labs",
+    "morph",
+    "ab-testing",
+    "personalization",
+    "react-server-components",
+    "sdk"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cli.json",
+    "prepare": "npm run build",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p ."
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "playwright": "1.55.1",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^19"
+  }
+}

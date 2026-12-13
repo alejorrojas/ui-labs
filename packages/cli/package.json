@@ -1,0 +1,15 @@
+{
+  "name": "@morph/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "`morph scan`: finds <MorphZone> usages, snapshots them and registers them with the UI Labs service.",
+  "bin": { "morph": "./bin/morph.mjs" },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": {
+    "@alejorrojas/morph": "*",
+    "playwright": "1.55.1",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": { "@types/node": "^20.17.0" }
+}
