@@ -41,7 +41,7 @@ export const morph = createMorph({ baseUrl: process.env.MORPH_URL! }); // MORPH_
 Wrap a zone, register it with `npx morph scan`, then report conversions from the server:
 
 ```tsx
-import { MorphZone, morphNode } from "@alejorrojas/morph/react";
+import { MorphZone } from "@alejorrojas/morph/react";
 
 <MorphZone id="home-hero" morph={morph} userId={uid} fallback={<HeroCarousel />} components={{ PromoBanner, ProductStrip }} />;
 
